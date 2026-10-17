@@ -1,0 +1,11 @@
+<resources>
+    <!-- Normal app theme -->
+    <style name="Theme.PdfReader" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Launch theme: shown by the system while the app starts, then swapped for Theme.PdfReader -->
+    <style name="Theme.PdfReader.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/papyra_indigo</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.PdfReader</item>
+    </style>
+</resources>

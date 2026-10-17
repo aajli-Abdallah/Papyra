@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="papyra_indigo">#2B2F77</color>
+    <color name="papyra_amber">#FFB300</color>
+    <color name="papyra_page">#FFFFFF</color>
+    <color name="papyra_fold">#D6D9F2</color>
+    <color name="papyra_line">#9AA0D0</color>
+</resources>

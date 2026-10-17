@@ -1,0 +1,4 @@
+# PdfBox-Android (search block)
+-dontwarn com.gemalto.jp2.**
+-dontwarn com.tom_roush.pdfbox.**
+-keep class com.tom_roush.pdfbox.** { *; }
