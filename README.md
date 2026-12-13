@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>Read every page, your way.</strong>
+  <strong>Read every page, your way. Offline-first, privacy-focused Android PDF reader with non-destructive annotations.</strong>
 </p>
 
 <p align="center">
@@ -18,185 +18,127 @@
 
 ---
 
-## 📖 Overview
-
 **Papyra** (*papyrus* + *page*) is a free, modern, and lightweight Android PDF reader engineered for comfort, privacy, and control. It lets you read in any orientation (including native right-to-left for Arabic and Hebrew documents), mark up pages freely without ever touching the original file, search text across complex documents, and jump between pages effortlessly.
 
 Built from scratch with **Kotlin**, **Jetpack Compose**, and **Material 3**, Papyra operates on a crash-isolated modular block architecture with zero backend, zero trackers, zero ads, and zero network calls.
 
 ---
 
-## 🌟 Core Philosophy & Design Principles
-
-1. **The Original is Sacred**: No feature ever alters or overwrites the original PDF. Annotations exist in memory until you choose to export an annotated copy or discard them.
-2. **Modular by Construction**: Every major capability is an isolated block. If an optional block encounters an unhandled crash twice, `FeatureGuard` automatically disables it on subsequent launches while the reader and core continue running smoothly.
-3. **100% Private & Light**: Zero internet permission requested (`INTERNET` is not in the manifest). No third-party analytical SDKs or paid services. Text search runs entirely on-device via PdfBox-Android; rendering utilizes Android's native hardware-accelerated `PdfRenderer`.
-4. **Thumb-First Ergonomics**: Controls and action tiles sit comfortably within thumb reach along the bottom panel, complemented by soft curved indigo headers and leaf-shaped surfaces.
-5. **Calm, Distinctive Aesthetics**: Deep indigo (`#2B2F77`), soft violet gradients (`#5B4FD6`), and vibrant amber accents (`#FFB300`) with smooth adaptive light and dark themes.
+## 📖 Table of Contents
+- [Highlights & Principles](#-highlights--principles)
+- [Key Features](#-key-features)
+  - [Multi-Directional Reading](#-multi-directional-reading)
+  - [Smooth Zoom & Pan](#-smooth-zoom--pan)
+  - [Non-Destructive Annotation & Safe Export](#-non-destructive-annotation--safe-export)
+  - [In-Document Text Search](#-in-document-text-search)
+  - [Night Mode & Navigation Tiles](#-night-mode--navigation-tiles)
+- [Design & User Experience](#-design--user-experience)
+- [Privacy & Offline First](#-privacy--offline-first)
+- [Technical Architecture](#-technical-architecture)
+- [Documentation & Blueprint](#-documentation--blueprint)
+- [Changelog & Releases](#-changelog--releases)
+- [Roadmap](#-roadmap)
+- [Author](#-author)
 
 ---
 
-## ✨ Features
+## 💡 Highlights & Principles
+
+- **The Original is Sacred:** No feature ever alters or overwrites the original PDF. Annotations exist in memory until you choose to export an annotated copy or discard them.
+- **Crash-Isolated Modularity (`FeatureGuard`):** Every major capability is an isolated block. If an optional block encounters an unhandled crash twice, `FeatureGuard` automatically disables it on subsequent launches while the core reader continues running smoothly.
+- **100% Offline & Private:** Zero internet permission requested (`INTERNET` is not in the manifest). Text search runs entirely on-device via `PdfBox-Android`; rendering uses Android's native `PdfRenderer`.
+- **Thumb-First Ergonomics:** Controls and action tiles sit comfortably within thumb reach along the bottom panel, complemented by soft curved indigo headers and leaf-shaped surfaces.
+
+---
+
+## 🎯 Key Features
 
 ### 🔄 Multi-Directional Reading
-- **One-Tap Direction Switcher**: Cycle smoothly between **Vertical** scrolling, **Left-to-Right**, and **Right-to-Left** (RTL).
-- **First-Class RTL Support**: Native page snapping and ordering for Arabic, Hebrew, and right-to-left documents.
-- **Reading Progress Memory**: Automatically saves your exact reading position per file; resumes instantly with a "Resume · Page N" badge in the library.
+- **One-Tap Direction Switcher:** Cycle smoothly between **Vertical** scrolling, **Left-to-Right**, and **Right-to-Left** (RTL).
+- **First-Class RTL Support:** Native page snapping and ordering for Arabic, Hebrew, and right-to-left documents.
+- **Reading Progress Memory:** Automatically saves your exact reading position per file and resumes instantly with a `"Resume · Page N"` badge in the library.
 
 ### 🔍 Smooth Zoom & Pan
-- **Pinch-to-Zoom**: Fluid zoom scaling from **1.0x to 4.0x**.
-- **Double-Tap Quick Zoom**: Instantly jumps to **2.5x** centered at the tap point; a second double-tap returns to 1.0x.
-- **Dynamic Re-rendering**: Pages dynamically re-render at 2x resolution when zoomed beyond 1.25x for sharp, crystal-clear typography.
+- **Pinch-to-Zoom:** Fluid zoom scaling from **1.0x to 4.0x**.
+- **Double-Tap Quick Zoom:** Instantly jumps to **2.5x** centered at the tap point; a second double-tap returns to `1.0x`.
+- **Dynamic Re-rendering:** Pages dynamically re-render at 2x resolution when zoomed beyond `1.25x` for sharp typography.
 
 ### ✏️ Non-Destructive Annotation & Safe Export
-- **Drawing Suite**: Pen, translucent highlighter, and touch-to-delete eraser.
-- **Palette & Sizing**: 5 curated ink colors (Black, Blue, Red, Green, Yellow) and 3 stroke sizes.
-- **Smart Undo**: Multi-step undo stack (up to 100 steps) for drawing and erasing actions.
-- **Two-Finger Navigation**: Draw with one finger; zoom and pan seamlessly with two fingers without leaving ink.
-- **Guaranteed File Integrity**: Export your work as a flattened copy—choose between **Whole Document** or **Annotated Pages Only**. Papyra verifies readability and page counts on the new copy and confirms the original's byte size remained completely untouched.
+- **Drawing Suite:** Pen, translucent highlighter, and touch-to-delete eraser with 5 ink colors (Black, Blue, Red, Green, Yellow) and 3 stroke sizes.
+- **Smart Undo & Two-Finger Navigation:** Up to 100-step undo stack; draw with one finger while zooming and panning with two fingers.
+- **Guaranteed File Integrity:** Export a flattened copy (**Whole Document** or **Annotated Pages Only**). Papyra verifies readability and page counts on the new copy and confirms the original file size remained untouched.
 
 ### 🔎 In-Document Text Search
-- **On-Device Search**: Powered by `PdfBox-Android` directly on device.
-- **Live Match Navigation**: Case-insensitive and accent-insensitive matching with previous/next navigation and a match counter (e.g., `3/12`).
-- **Visual Page Highlights**: Hits are marked on pages in soft yellow (40%), with current active hit emphasized in vivid orange (55%).
-- **Graceful Detection**: Clear, friendly messages for scanned (image-only) and password-protected files.
+- **On-Device Search:** Powered by `PdfBox-Android` directly on device with case-insensitive and accent-insensitive matching.
+- **Live Match Navigation:** Previous/next navigation with match counter (e.g., `3/12`), soft yellow highlights, and vivid orange active hit emphasis.
+- **Graceful Detection:** Clear messages for scanned (image-only) and password-protected PDFs.
 
-### 🌙 Soft Night Mode & Navigation Tiles
-- **Night Mode**: Comfortable high-contrast dark theme for night reading; intelligently pauses while drawing.
-- **Go To Page**: Fast dialog with direct page input, boundary checking, and one-tap shortcuts to **First Page** or **Last Page**.
-- **Quick Share**: Share original or annotated PDFs via the system share sheet (WhatsApp, Email, Drive, etc.) in two taps.
-
----
-
-## 🏛️ Modular Architecture
-
-Papyra uses a micro-modular architecture where components function as decoupled blocks connected via a thin application shell and shared contracts:
-
-```mermaid
-flowchart TB
-  Shell["Application Shell: MainActivity, Root, PdfReaderApp"]
-  subgraph Tabs["Tabs (Managed by FeatureRegistry)"]
-    Library["Library Tab"]
-    About["About Tab (Always Available)"]
-  end
-  subgraph Reader["Reader Host"]
-    Annotate["Annotate Block: Drawing & Export"]
-    Search["Search Block: PdfBox-Android"]
-    GoTo["Go To Page Tile"]
-    Night["Night Mode Tile"]
-  end
-  Core["Core Services: AppState, PdfDoc, PdfSharer, ReadingProgress, Jump, FeatureGuard"]
-  UI["UI System: Theme, PapyraButton, ActionTile, Leaf Shapes"]
-
-  Shell --> Library
-  Shell --> About
-  Shell -->|opened over tabs| Reader
-  Library --> Core
-  Reader --> Core
-  Reader --> UI
-  About --> UI
-```
-
-### Module Inventory & Crash Isolation
-
-| Block | Identifier | Host / Placement | Crash Guard Protected | Description |
-| :--- | :--- | :--- | :---: | :--- |
-| **Library** | `library` | Bottom Tab | Yes | Scans device for PDFs, shows thumbnails, search filter, and resume badges |
-| **Reader** | `reader` | Fullscreen Host | Yes | Core viewport supporting 3 directions, zoom engine, and cache |
-| **Annotate** | `annotate` | Reader Header & Bar | Yes | In-memory drawing engine, eraser, undo, and verified copy export |
-| **Search** | `search` | Reader Header & Bar | Yes | Text search engine, highlight overlay, and hit navigation |
-| **Go To Page** | `gotopage` | Reader Bottom Tile | Yes | Direct page navigation dialog |
-| **Night Mode** | `night` | Reader Bottom Tile | Yes | Soft dark inverted rendering layer |
-| **About** | `about` | Bottom Tab | **Never** | Author attribution, version info, and module re-enable recovery |
-
-> **Crash Guard (`FeatureGuard`)**: When a block encounters 2 unhandled crashes, it is automatically switched off on the next launch so users never experience crash loops. The **About** tab provides one-tap re-enable switches.
+### 🌙 Night Mode & Navigation Tiles
+- **Soft Night Mode:** High-contrast dark rendering layer for night reading that intelligently pauses while drawing.
+- **Go To Page:** Direct page input dialog with boundary checking and one-tap **First Page** / **Last Page** shortcuts.
+- **Quick Share:** Share original or annotated PDFs via the Android share sheet in two taps.
 
 ---
 
-## 🎨 Visual Identity & Design System
+## 🎨 Design & User Experience
 
-The visual identity is anchored by the custom Papyra emblem—an open copyright ring circling the author's initial **A**, crowned with an amber spark.
-
-| Color Token | Hex Code | Purpose |
-| :--- | :--- | :--- |
-| **Indigo** | `#2B2F77` | Brand foundation, splash, launcher icon background |
-| **Violet** | `#5B4FD6` | Gradient endpoints, selected items, header accents |
-| **Amber** | `#FFB300` | Primary action highlights, resume chips, logo spark |
-| **Dark Reader BG** | `#14152B` | Dedicated immersive reader canvas (always dark) |
-| **Light BG / Surface** | `#F5F4FF` / `#FFFFFF` | Daytime library and settings surface |
-| **Dark BG / Surface** | `#0F1020` / `#1A1B30` | Nighttime library and settings surface |
-
-- **Leaf Geometry**: Distinctive asymmetrical rounded cards (`28dp` on two opposite diagonal corners, `8dp` on adjacent corners).
-- **Pill Controls**: Smoothly rounded buttons, floating bottom bar, and tool switchers.
+- **Color Identity:** Deep indigo (`#2B2F77`), soft violet gradients (`#5B4FD6`), and vibrant amber accents (`#FFB300`) with adaptive light and dark themes.
+- **Custom Emblem:** Open copyright ring circling the author's initial **A**, crowned with an amber spark, used across adaptive/themed launcher icons, splash screen, and the About tab.
+- **Bottom-Bar Ergonomics:** Leaf-shaped surfaces and bottom-anchored action tiles designed for one-handed use.
 
 ---
 
-## 📱 Tech Stack & Specifications
+## 🔒 Privacy & Offline First
 
-- **Language**: Kotlin 1.9+
-- **UI Framework**: Jetpack Compose (BOM `2024.06.00`) with Material 3
-- **PDF Engines**:
-  - `android.graphics.pdf.PdfRenderer` (Core rendering, hardware-accelerated bitmap caching)
-  - `com.tom-roush:pdfbox-android:2.0.27.0` (Text extraction & indexing exclusively for search)
-- **Minimum SDK**: Android 8.0 (API level 26)
-- **Target SDK**: Android 14 (API level 34)
-- **Build System**: Gradle Kotlin DSL (`build.gradle.kts`) with R8 minification and resource shrinking
+Papyra requests **zero internet permissions** (`INTERNET` is absent from `AndroidManifest.xml`). No third-party analytics, crash reporters, ads, or cloud services are used. All PDF rendering, text indexing, and annotation flattening run 100% locally on your device.
 
 ---
 
-## 🚀 Building & Running
+## 🏗️ Technical Architecture
 
-### Prerequisites
-- [Android Studio Koala (2024.1.1)+](https://developer.android.com/studio) or newer
-- JDK 17 (configured as Gradle JVM)
-- Android SDK with Platform 34 and Build Tools installed
-
-### Setup
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/aajli-Abdallah/Papyra.git
-   cd Papyra
-   ```
-2. Open the project folder in Android Studio.
-3. Allow Gradle to synchronize dependencies.
-4. Select an emulator or physical device running Android 8.0+ and press **Run** (or `Shift + F10`).
-
-### Command Line Build
-```bash
-# Debug build
-./gradlew assembleDebug
-
-# Release build (signed or unsigned)
-./gradlew assembleRelease
-```
+- **Language:** Kotlin (JVM 17)
+- **UI Toolkit:** Jetpack Compose with Material 3
+- **Architecture Pattern:** Crash-isolated modular block architecture (`core/`, `features/library`, `features/reader`, `features/annotate`, `features/search`, `features/gotopage`, `features/nightmode`, `features/about`)
+- **PDF Engines:** Android native `PdfRenderer` + `PdfBox-Android` (isolated in `features/search`)
+- **Fault Tolerance:** `FeatureGuard` automatic crash-loop protection with one-tap recovery in the About tab
+- **SDK Target:** Minimum SDK 26 (Android 8.0) &middot; Target SDK 34 (Android 14)
 
 ---
 
-## 📚 Project Documentation
+## 📚 Documentation & Blueprint
 
-- 📐 **[Full Architecture Blueprint (`docs/BLUEPRINT.md`)](docs/BLUEPRINT.md)**: Deep dive into all interaction specifications, state machines, gesture rules, edge case handling, and rendering pipelines.
-- 🖼️ **[Brand Logo (`docs/logo-preview.png`)](docs/logo-preview.png)**: Vector branding preview.
-- 📝 **[Changelog (`CHANGELOG.md`)](CHANGELOG.md)**: Detailed version history and upgrade notes.
-
----
-
-## 🗺️ Roadmap Ahead
-
-- [ ] Recent files row and favorites bookmarking
-- [ ] Direct text selection and copy from PDF pages
-- [ ] System print framework integration
-- [ ] Granular folder picker replacing broad storage access
-- [ ] On-device OCR for scanned documents
+Technical blueprint and visual assets are maintained in [`docs/`](docs/):
+- [`docs/BLUEPRINT.md`](docs/BLUEPRINT.md) &ndash; Complete concept, modular architecture, screen flows, edge cases, and roadmap.
+- [`docs/logo-preview.png`](docs/logo-preview.png) &ndash; High-resolution preview of the Papyra emblem.
 
 ---
 
-## 👤 Author & Copyright
+## 📦 Changelog & Releases
 
-**Designed and developed by AAJLI Abdallah**  
-- ✉️ Email: [ingenieur.aajli@gmail.com](mailto:ingenieur.aajli@gmail.com)  
+For detailed change notes across all versions, see [CHANGELOG.md](CHANGELOG.md).
+
+Releases are available under GitHub [Releases](https://github.com/aajli-Abdallah/Papyra/releases):
+- [Papyra v1.3.4](https://github.com/aajli-Abdallah/Papyra/releases/tag/v1.3.4) &ndash; Custom copyright-inspired emblem, adaptive/themed icon, and full `docs/BLUEPRINT.md`.
+- **v1.3.2:** One-tap direction switcher, Go To Page tile, and Night Mode tile.
+- **v1.3.1:** On-device text search (`PdfBox-Android`), verified non-destructive copy export.
+- **v1.3.0:** Pen, highlighter, eraser, undo stack, and flattened copy export.
+
+---
+
+## 🗺️ Roadmap
+
+- [x] **v1.0.0 – v1.2.0:** Core library, multi-directional reader (Vertical, LTR, RTL), pinch & double-tap zoom.
+- [x] **v1.3.0 – v1.3.2:** Non-destructive annotations, on-device text search, Go To Page, Night Mode, `FeatureGuard` isolation.
+- [x] **v1.3.4:** Custom emblem branding, adaptive themed icon, and complete `docs/BLUEPRINT.md`.
+- [ ] **Future:** Bookmarks/outline viewer and additional modular reader tools.
+
+---
+
+## 👤 Author
+
+**AAJLI Abdallah**  
+- 📧 Email: [ingenieur.aajli@gmail.com](mailto:ingenieur.aajli@gmail.com)  
 - 🐙 GitHub: [@aajli-Abdallah](https://github.com/aajli-Abdallah)  
 - 🌐 Website: [aajli.com](https://aajli.com)  
 
-```
-Copyright (c) 2026 AAJLI Abdallah. All rights reserved.
-```
+© 2026 AAJLI Abdallah. All rights reserved.
